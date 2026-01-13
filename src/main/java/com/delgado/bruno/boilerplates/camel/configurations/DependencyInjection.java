@@ -17,6 +17,7 @@ public class DependencyInjection {
 
     @Bean
     public KafkaBrokers kafkaBrokers(Environment environment) {
+        Objects.requireNonNull(environment, "environment cannot be null");
         final var brokers = new String[] { environment.getProperty("kafka.url") };
         return new KafkaBrokers(brokers);
     }

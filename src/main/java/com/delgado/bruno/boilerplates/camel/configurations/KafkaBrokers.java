@@ -16,6 +16,8 @@ public class KafkaBrokers {
     }
 
     public String getKafkaUri(String topic, String offset) {
+        Objects.requireNonNull(offset, "offset cannot be null");
+        Objects.requireNonNull(topic, "topic cannot be null");
         return String.format(
                 "kafka:%s?brokers=%s&autoOffsetReset=%s",
                 topic,

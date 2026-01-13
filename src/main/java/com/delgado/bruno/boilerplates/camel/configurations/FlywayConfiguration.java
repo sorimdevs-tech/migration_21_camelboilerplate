@@ -12,6 +12,7 @@ public class FlywayConfiguration {
 
     @Bean(initMethod = "migrate")
     public Flyway flyway(DataSource dataSource) {
+        Objects.requireNonNull(dataSource, "dataSource cannot be null");
         FluentConfiguration configuration = Flyway.configure();
         configuration.schemas("public");
         configuration.dataSource(dataSource);
